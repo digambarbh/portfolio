@@ -1,0 +1,8 @@
+body {
+  position: relative;
+}
+
+body::before {
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+}
