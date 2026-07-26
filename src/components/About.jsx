@@ -1,68 +1,104 @@
-import { Coffee, Code2 } from "lucide-react";
+import { motion } from "framer-motion";
+
+function CoffeeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8 text-gray-700">
+      <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+      <line x1="6" y1="2" x2="6" y2="4"></line>
+      <line x1="10" y1="2" x2="10" y2="4"></line>
+      <line x1="14" y1="2" x2="14" y2="4"></line>
+    </svg>
+  );
+}
+
+function CodeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8 text-gray-700">
+      <polyline points="16 18 22 12 16 6"></polyline>
+      <polyline points="8 6 2 12 8 18"></polyline>
+    </svg>
+  );
+}
 
 export default function About() {
   return (
-    <section className="bg-[#f5efe2] pt-15 pb-4 px-6 md:px-16" id="about">
-      {/* centered container */}
-      <div className="max-w-6xl mx-auto grid md:grid-cols-[0.9fr_1.1fr] gap-20 items-center">
+    <section className="relative py-16 md:py-20 px-6 md:px-16 z-10 bg-[#fcfaf8]" id="about">
+      
+      {/* Background divider line */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
 
-        {/* LEFT SIDE */}
-        <div className="space-y-5">
-          <p className="uppercase tracking-[4px] text-xs text-gray-500 font-mono">
-            A QUICK NOTE.
-          </p>
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
-          <h2 className="text-5xl md:text-6xl font-serif text-[#1a1a1a] leading-tight">
-            About <span className="italic">me</span>, roughly.
-          </h2>
+        {/* Left Side: Typography & Heading */}
+        <div className="space-y-8">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-gray-200 shadow-sm"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#e85d3d]"></span>
+            <span className="text-xs font-semibold text-gray-600 uppercase tracking-wider">About Me</span>
+          </motion.div>
 
-          <p className="font-['Caveat'] text-3xl text-[#d86c4a] relative w-fit">
-            (the unfiltered version)
-            <span className="absolute -bottom-1 left-0 w-full h-[3px] bg-yellow-300 rotate-[-2deg]"></span>
-          </p>
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-4xl md:text-5xl lg:text-6xl font-serif text-gray-900 font-bold leading-tight"
+          >
+            Bridging the gap between <span className="text-[#e85d3d] italic font-light">design</span> and <span className="text-gray-500 italic font-light">logic</span>.
+          </motion.h2>
 
-          {/* doodles */}
-          <div className="flex gap-6 pt-8 text-gray-600">
-            <Coffee className="w-10 h-10 rotate-[-8deg]" />
-            <Code2 className="w-10 h-10 rotate-[8deg]" />
-          </div>
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="flex gap-6 pt-4 text-gray-600"
+          >
+            <div className="p-3 bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+              <CoffeeIcon />
+            </div>
+            <div className="p-3 bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+              <CodeIcon />
+            </div>
+          </motion.div>
         </div>
 
-        {/* RIGHT PAPER CARD */}
-        <div className="flex justify-center">
-          <div className="relative bg-[#fffaf0] shadow-[8px_8px_18px_rgba(0,0,0,0.12)] px-10 py-10 rotate-[-1deg] border border-black/5 max-w-[600px]">
-
-            {/* Tape */}
-            <div className="absolute top-0 right-10 -translate-y-3 w-20 h-5 bg-yellow-100 rotate-2 opacity-90"></div>
-
-            {/* Notebook holes */}
-            <div className="absolute left-0 top-8 flex flex-col gap-5 -translate-x-3">
-              {[...Array(8)].map((_, i) => (
-                <span
-                  key={i}
-                  className="w-5 h-5 rounded-full bg-[#f5efe2] shadow-inner"
-                ></span>
-              ))}
-            </div>
-
-            <div className="space-y-6 text-gray-700 leading-9 text-lg pl-4">
-              <p className="text-2xl md:text-3xl font-serif leading-relaxed text-[#1b1b1b]">
-                I started writing code because I wanted to understand how apps
-                work and build things people actually use.
+        {/* Right Side: Content Box */}
+        <motion.div 
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="flex justify-center lg:justify-end w-full"
+        >
+          <div className="relative w-full max-w-lg bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-100 overflow-hidden">
+            
+            <div className="space-y-6 text-gray-600 leading-relaxed text-lg font-light relative z-10">
+              <p className="text-xl font-medium text-gray-900">
+                I started writing code to understand how complex systems work and to build tools that solve real problems.
               </p>
 
               <p>
-                Right now I’m deep into the MERN stack: React on the front,
-                Node/Express in the middle, MongoDB at the back.
+                Currently, I am deep into the MERN ecosystem. I build scalable React interfaces on the frontend, and robust Node.js/Express APIs powered by MongoDB on the backend.
               </p>
 
               <p>
-                When I’m not coding: chai, cricket, learning new tech, and
-                improving projects one bug at a time.
+                When I’m not debugging code or architecting a new database schema, you can usually find me drinking chai, playing cricket, or exploring new web technologies.
               </p>
             </div>
+            
+            {/* Decorative bottom element */}
+            <div className="mt-10 pt-8 border-t border-gray-100 flex justify-between items-center text-sm font-semibold text-gray-400 uppercase tracking-widest relative z-10">
+              <span className="hover:text-gray-600 transition-colors cursor-default">BSc CS '26</span>
+              <span className="hover:text-gray-600 transition-colors cursor-default">Based in India</span>
+            </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

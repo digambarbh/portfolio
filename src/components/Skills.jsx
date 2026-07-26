@@ -1,195 +1,168 @@
-import {
-  Code2,
-  Monitor,
-  Database,
-  Layers3,
-  GitBranch,
-  CreditCard,
-  Palette,
-  Server,
-} from "lucide-react";
-import TechStrip from "./TechStrip";
+import { motion } from "framer-motion";
+
+function CodeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+      <polyline points="16 18 22 12 16 6"></polyline>
+      <polyline points="8 6 2 12 8 18"></polyline>
+    </svg>
+  );
+}
+
+function ServerIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+      <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+      <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+      <line x1="6" y1="6" x2="6.01" y2="6"></line>
+      <line x1="6" y1="18" x2="6.01" y2="18"></line>
+    </svg>
+  );
+}
+
+function DatabaseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+      <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+    </svg>
+  );
+}
+
+function LayersIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+      <polyline points="2 17 12 22 22 17"></polyline>
+      <polyline points="2 12 12 17 22 12"></polyline>
+    </svg>
+  );
+}
 
 const skills = [
   {
-    icon: Code2,
-    title: "Frontend",
-    desc: "Building responsive interfaces using HTML, CSS, JavaScript, React, TailwindCSS, and Bootstrap.",
-    color: "bg-[#f7b7a9]",
-    underline: "bg-[#e87a5f]",
-    rotate: "rotate-[-1deg]",
+    icon: CodeIcon,
+    title: "Frontend Development",
+    desc: "Building responsive, accessible interfaces using React, TailwindCSS, and modern JavaScript.",
   },
   {
-    icon: Server,
-    title: "Backend",
-    desc: "Creating APIs, authentication flows, and server-side logic using Node.js and Express.",
-    color: "bg-[#f6d36b]",
-    underline: "bg-[#e5b300]",
-    rotate: "rotate-[1deg]",
+    icon: ServerIcon,
+    title: "Backend Development",
+    desc: "Creating robust APIs, authentication flows, and scalable server-side logic using Node.js and Express.",
   },
   {
-    icon: Database,
-    title: "Databases",
-    desc: "Managing scalable data with MongoDB and PostgreSQL for full-stack applications.",
-    color: "bg-[#b9d89d]",
-    underline: "bg-[#8ab56c]",
-    rotate: "rotate-[-1deg]",
+    icon: DatabaseIcon,
+    title: "Database Management",
+    desc: "Designing and managing scalable data schemas with MongoDB and PostgreSQL.",
   },
   {
-    icon: Layers3,
-    title: "Full Stack",
-    desc: "Combining frontend, backend, auth, APIs, and real-world app architecture.",
-    color: "bg-[#d4b8f4]",
-    underline: "bg-[#a17fd6]",
-    rotate: "rotate-[1deg]",
-  },
-  {
-    icon: GitBranch,
-    title: "Version Control",
-    desc: "Git, GitHub workflows, branching, commits, and clean collaboration practices.",
-    color: "bg-[#f6c3cf]",
-    underline: "bg-[#e58ea4]",
-    rotate: "rotate-[1deg]",
-  },
-  {
-    icon: CreditCard,
-    title: "Payment Integration",
-    desc: "Handling payment flows and checkout integration in real-world applications.",
-    color: "bg-[#f8c18b]",
-    underline: "bg-[#e98c37]",
-    rotate: "rotate-[-1deg]",
-  },
-  {
-    icon: Palette,
-    title: "Design Tools",
-    desc: "Wireframing and UI design using Figma with clean product thinking.",
-    color: "bg-[#b9d6f8]",
-    underline: "bg-[#78aee8]",
-    rotate: "rotate-[1deg]",
-  },
-  {
-    icon: Monitor,
-    title: "Responsive UI",
-    desc: "Creating layouts that adapt beautifully across desktop, tablet, and mobile.",
-    color: "bg-[#bce7dd]",
-    underline: "bg-[#74c2b1]",
-    rotate: "rotate-[-1deg]",
+    icon: LayersIcon,
+    title: "System Architecture",
+    desc: "Combining frontend and backend services into cohesive, performant full-stack applications.",
   },
 ];
 
 const techStack = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "React",
-  "Node.js",
-  "Express",
-  "MongoDB",
-  "PostgreSQL",
-  "TailwindCSS",
-  "Bootstrap",
-  "Git",
-  "GitHub",
-  "Figma",
-  "Payment Integration",
+  "HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "Node.js", "Express.js", 
+  "MongoDB", "PostgreSQL", "TailwindCSS", "Git", "GitHub", "Figma", "REST APIs"
 ];
 
 export default function Skills() {
   return (
-    <section className="bg-[#f5efe2] pt-10 px-6 md:px-16 scroll-mt-20" id="skills">
-      <div className="max-w-6xl mx-auto">
+    <section className="relative py-16 md:py-20 px-6 md:px-16 scroll-mt-20 z-10 bg-white" id="skills">
+      
+      {/* Background divider line */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+
+      <div className="max-w-7xl mx-auto">
         
         {/* Heading */}
-        <div className="mb-16 text-center">
-          <p className="uppercase tracking-[4px] text-xs text-gray-500 font-mono">
-            TECHNICAL SKILLS
-          </p>
+        <div className="mb-10 md:mb-16 flex flex-col items-center text-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-50 border border-gray-200 mb-6"
+          >
+            <span className="text-xs font-semibold text-gray-600 uppercase tracking-wider">Expertise</span>
+          </motion.div>
 
-          <h2 className="text-5xl md:text-6xl font-serif text-[#1b1b1b] mt-4 leading-tight">
-            building for the{" "}
-            <span className="italic relative inline-block">
-              web
-              <span className="absolute -bottom-2 left-0 w-full h-[5px] bg-yellow-300 rotate-[-2deg] rounded-full" />
-            </span>
-            .
-          </h2>
-
-          <p className="mt-5 font-['Caveat'] text-3xl text-gray-500">
-            frontend, backend, systems, and product thinking.
-          </p>
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-4xl md:text-5xl lg:text-6xl font-serif text-gray-900 font-bold leading-tight"
+          >
+            Technical <span className="text-[#e85d3d] italic font-light">Skills</span>
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="mt-6 text-lg md:text-xl text-gray-600 max-w-2xl font-light leading-relaxed"
+          >
+            A comprehensive toolkit focused on building scalable, performant, and modern web applications from the ground up.
+          </motion.p>
         </div>
 
-        {/* Skill Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+        {/* Skill Cards Grid */}
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8 mb-12">
           {skills.map((skill, index) => {
             const Icon = skill.icon;
-
             return (
-              <div
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
                 key={index}
-                className={`
-                  bg-[#fffaf0] p-7
-                  ${skill.rotate}
-                  border border-black/5
-                  shadow-[0_6px_14px_rgba(0,0,0,0.05)]
-                  hover:-translate-y-2
-                  hover:rotate-0
-                  hover:shadow-[10px_10px_20px_rgba(0,0,0,0.08)]
-                  transition duration-300
-                `}
+                className="group relative bg-[#fcfaf8] p-6 md:p-8 rounded-2xl border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300 flex flex-col sm:flex-row gap-5 items-start overflow-hidden"
               >
-                <div className="flex items-start gap-4">
-                  <div
-                    className={`w-12 h-12 rounded-full flex items-center justify-center ${skill.color}`}
-                  >
-                    <Icon className="w-5 h-5 text-[#1b1b1b]" />
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-serif text-[#1b1b1b]">
-                      {skill.title}
-                    </h3>
-
-                    <div
-                      className={`w-12 h-[4px] mt-2 rounded-full ${skill.underline}`}
-                    />
-                  </div>
+                <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-white flex items-center justify-center shrink-0 border border-gray-200 text-gray-700 group-hover:text-[#e85d3d] group-hover:border-[#e85d3d]/30 transition-colors duration-300 shadow-sm">
+                  <Icon />
                 </div>
 
-                <p className="mt-6 text-gray-700 leading-7 text-[15px]">
-                  {skill.desc}
-                </p>
-              </div>
+                <div className="relative z-10">
+                  <h3 className="text-xl font-serif font-bold text-gray-900 mb-2 group-hover:text-[#e85d3d] transition-colors">
+                    {skill.title}
+                  </h3>
+                  <p className="text-gray-600 leading-relaxed font-light text-[14px] md:text-[15px]">
+                    {skill.desc}
+                  </p>
+                </div>
+              </motion.div>
             );
           })}
         </div>
 
         {/* Tech Pills */}
-        <div className="mt-16 text-center">
-          <p className="uppercase tracking-[3px] text-xs text-gray-500 font-mono mb-6">
-            STACK I WORK WITH
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="relative text-center bg-gray-50 p-6 md:p-10 rounded-3xl border border-gray-200 overflow-hidden"
+        >
+          <p className="uppercase tracking-widest text-sm text-gray-500 font-semibold mb-6">
+            Technologies & Tools
           </p>
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto relative z-10">
             {techStack.map((tech) => (
               <span
                 key={tech}
-                className="px-4 py-2 bg-[#fffaf0] rounded-full border border-black/5 text-sm text-[#1b1b1b] hover:-translate-y-1 transition duration-300"
+                className="px-4 py-2 bg-white rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:border-[#e85d3d] hover:text-[#e85d3d] hover:shadow-sm transition-all duration-300 cursor-default shadow-sm"
               >
                 {tech}
               </span>
             ))}
           </div>
-        </div>
+        </motion.div>
 
-        <p className="mt-16 text-center font-['Caveat'] text-4xl text-gray-600">
-          always learning, always building.
-        </p>
       </div>
 
-      <div className="mt-14">
-        <TechStrip />
-      </div>
     </section>
   );
 }

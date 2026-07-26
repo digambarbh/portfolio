@@ -1,52 +1,51 @@
 export default function Footer() {
   return (
-    <footer className="bg-[#efe7d7] pt-16 pb-8 px-6 md:px-16 border-t border-black/5">
-      <div className="max-w-6xl mx-auto">
+    <footer className="bg-white pt-16 pb-8 px-6 md:px-16 border-t border-gray-100">
+      <div className="max-w-7xl mx-auto">
         
         {/* Top */}
-        <div className="grid md:grid-cols-3 gap-10 items-start">
+        <div className="grid md:grid-cols-3 gap-10 lg:gap-16 items-start">
           
           {/* Left */}
           <div>
-            <h2 className="text-4xl font-serif text-[#1b1b1b]">
-              Digambar
+            <h2 className="text-3xl font-serif font-bold text-gray-900 tracking-tight">
+              Digambar<span className="text-[#e85d3d]">.</span>
             </h2>
 
-            <p className="mt-3 text-gray-600 leading-7 max-w-xs">
-              Building thoughtful web experiences with clean code,
-              curiosity, and coffee.
+            <p className="mt-4 text-gray-500 leading-relaxed max-w-xs font-light">
+              Building thoughtful web experiences with clean code, modern architecture, and a passion for design.
             </p>
           </div>
 
           {/* Center */}
           <div>
-            <p className="uppercase tracking-[4px] text-xs text-gray-500 font-mono mb-4">
-              NAVIGATION
+            <p className="uppercase tracking-widest text-xs text-gray-400 font-semibold mb-6">
+              Navigation
             </p>
 
-            <ul className="space-y-3 text-[#1b1b1b]">
+            <ul className="space-y-4 text-gray-600 font-medium">
               <li>
-                <a href="#home" className="hover:text-[#e85d3d] transition">
+                <a href="#home" className="hover:text-[#e85d3d] transition-colors">
                   Home
                 </a>
               </li>
               <li>
-                <a href="#about" className="hover:text-[#e85d3d] transition">
+                <a href="#about" className="hover:text-[#e85d3d] transition-colors">
                   About
                 </a>
               </li>
               <li>
-                <a href="#skills" className="hover:text-[#e85d3d] transition">
+                <a href="#skills" className="hover:text-[#e85d3d] transition-colors">
                   Skills
                 </a>
               </li>
               <li>
-                <a href="#projects" className="hover:text-[#e85d3d] transition">
+                <a href="#projects" className="hover:text-[#e85d3d] transition-colors">
                   Projects
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-[#e85d3d] transition">
+                <a href="#contact" className="hover:text-[#e85d3d] transition-colors">
                   Contact
                 </a>
               </li>
@@ -55,14 +54,14 @@ export default function Footer() {
 
           {/* Right */}
           <div>
-            <p className="uppercase tracking-[4px] text-xs text-gray-500 font-mono mb-4">
-              CONNECT
+            <p className="uppercase tracking-widest text-xs text-gray-400 font-semibold mb-6">
+              Connect
             </p>
 
-            <div className="space-y-3">
+            <div className="space-y-4 text-gray-600 font-medium">
               <a
                 href="mailto:digambarb18@gmail.com"
-                className="block text-[#1b1b1b] hover:text-[#e85d3d] transition"
+                className="block hover:text-[#e85d3d] transition-colors"
               >
                 digambarb18@gmail.com
               </a>
@@ -71,25 +70,25 @@ export default function Footer() {
                 href="https://www.linkedin.com/in/digambar-bhujbal-797a77320"
                 target="_blank"
                 rel="noreferrer"
-                className="block text-[#1b1b1b] hover:text-[#e85d3d] transition"
+                className="block hover:text-[#e85d3d] transition-colors"
               >
-                https://www.linkedin.com/in/digambar-bhujbal-797a77320
+                LinkedIn Profile
               </a>
             </div>
           </div>
         </div>
 
         {/* Divider */}
-        <div className="my-10 h-[1px] bg-black/10"></div>
+        <div className="my-12 h-[1px] bg-gray-100"></div>
 
         {/* Bottom */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-gray-500">
-            © 2026 Digambar Bhujbal. All rights reserved.
+          <p className="text-sm text-gray-400 font-medium">
+            © {new Date().getFullYear()} Digambar Bhujbal. All rights reserved.
           </p>
 
-          <p className="font-['Caveat'] text-3xl text-gray-600">
-            built with code & curiosity.
+          <p className="text-sm text-gray-400 font-medium">
+            Designed and built with precision.
           </p>
         </div>
       </div>

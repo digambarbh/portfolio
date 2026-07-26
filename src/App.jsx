@@ -6,25 +6,29 @@ import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Reveal from './components/Reveal';
+
 function App() {
   return (
-    <div className="min-h-screen p-0">
+    <div className="min-h-screen p-0 selection:bg-[#e85d3d]/20 selection:text-[#e85d3d]">
       <Navbar />
-      <Reveal>
-        <Main />
-      </Reveal>
-      <Reveal>
-        <About />
-      </Reveal>
-      <Reveal>
-        <Skills />
-      </Reveal>
-      <Reveal>
-        <Projects />
-      </Reveal>
-      <Reveal>
-        <Contact />
-      </Reveal>
+      
+      <div className="relative z-10">
+        <Reveal>
+          <Main />
+        </Reveal>
+        <Reveal>
+          <About />
+        </Reveal>
+        <Reveal>
+          <Skills />
+        </Reveal>
+        <Reveal>
+          <Projects />
+        </Reveal>
+        <Reveal>
+          <Contact />
+        </Reveal>
+      </div>
 
       <Footer />
     </div>
